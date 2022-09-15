@@ -77,4 +77,4 @@ This will lead to the following fatal error:
 FATAL: tracer_Z_init: Missing value of PO4 found in an ocean point at   30.25 N    0.25 E in /glade/work/mlevy/cesm_inputdata/ecosys_jan_IC_omip_MOM_tx0.66v1_c211008.nc
 ```
 
-but at least the model is running! I'm 
+but at least the model is running! I'm using the [issue tracker](https://github.com/mnlevy1981/MOM6-examples/issues) to note what still needs to be done, and I suspect more will be added to the list as work continues.
