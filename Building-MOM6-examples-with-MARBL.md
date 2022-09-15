@@ -56,7 +56,7 @@ I will try building on Casper as well, and will update this document with a list
    ```
    mkdir -p build/intel/ocean_only/repro
    cd build/intel/ocean_only/repro
-   ../../../../src/mkmf/bin/list_paths -l ./ ../../../../src/MOM6/{config_src/infra/FMS2,config_src/memory/dynamic_symmetric,config_src/drivers/solo_driver,config_src/external/{GFDL_ocean_BGC,database_comms,stochastic_physics,ODA_hooks,drifters},src/{*,*/*},pkg/MARBL/src}/
+   ../../../../src/mkmf/bin/list_paths -l ./ ../../../../src/MOM6/{config_src/infra/FMS2,config_src/memory/dynamic_symmetric,config_src/drivers/solo_driver,pkg/MARBL/src,config_src/external,src/{*,*/*}}/
    ../../../../src/mkmf/bin/mkmf -t ../../../../src/mkmf/templates/cheyenne-intel.mk -o '-I../../shared/repro' -p MOM6 -l '-L../../shared/repro -lfms' -c '-Duse_libMPI -Duse_netCDF -DSPMD' path_names
    qcmd -- make NETCDF=3 REPRO=1 MOM6 -j
    cd ../../../..
