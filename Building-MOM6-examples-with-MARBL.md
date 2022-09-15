@@ -61,7 +61,7 @@ I will try building on Casper as well, and will update this document with a list
    cd ../../../..
    ```
 
-## Running an example
+## Running an Example with MARBL Enabled
 
 For cheyenne, I've been using the `qinteractive` command, which uses the `share` queue to request a single core of a single node (which is all we need for the single column example). The casper equivalent would be `execcasper`. Once on the compute node:
 
