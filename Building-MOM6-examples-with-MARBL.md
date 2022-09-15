@@ -37,6 +37,7 @@ mpt/2.22
 netcdf/4.7.3
 ```
 
+I think this will work with any of the `intel` and `mpt` combinations available on the machine.
 I will try building on Casper as well, and will update this document with a list of modules when that works as well.
 
 1. Build FMS
