@@ -67,15 +67,9 @@ I will try building on Casper as well, and will update this document with a list
 For cheyenne, I've been using the `qinteractive` command, which uses the `share` queue to request a single core of a single node (which is all we need for the single column example). The casper equivalent would be `execcasper`. Once on the compute node:
 
 ```
-cd ocean_only/single_column/KPP
+cd ocean_only/single_column/KPP_MARBL
 mkdir -p RESTART
 mpiexec_mpt dplace -s 1 ../../../build/intel/ocean_only/repro/MOM6
 ```
 
-This will lead to the following fatal error:
-
-```
-FATAL: tracer_Z_init: Missing value of PO4 found in an ocean point at   30.25 N    0.25 E in /glade/work/mlevy/cesm_inputdata/ecosys_jan_IC_omip_MOM_tx0.66v1_c211008.nc
-```
-
-but at least the model is running! I'm using the [issue tracker](https://github.com/mnlevy1981/MOM6-examples/issues) to note what still needs to be done, and I suspect more will be added to the list as work continues.
+This should run a 5-year test simulation! I'm using the [issue tracker](https://github.com/mnlevy1981/MOM6-examples/issues) to note what still needs to be done, and I suspect more will be added to the list as work continues.
