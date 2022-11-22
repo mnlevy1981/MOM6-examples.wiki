@@ -73,3 +73,9 @@ mpiexec_mpt dplace -s 1 ../../../build/intel/ocean_only/repro/MOM6
 ```
 
 This should run a 5-year test simulation! I'm using the [issue tracker](https://github.com/mnlevy1981/MOM6-examples/issues) to note what still needs to be done, and I suspect more will be added to the list as work continues.
+
+***
+
+#### Document Changelog
+
+1. Nov 22nd; update to point to the `single_column/KPP_MARBL` test (and to note that this testcase runs successfully)
