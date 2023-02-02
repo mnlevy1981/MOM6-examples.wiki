@@ -1,29 +1,33 @@
 ## Setting up the Repository
 
-Running with MARBL requires setting up `MOM6-examples` with a specific version on MOM6, and also ensuring that MARBL is available for the build.
+As of February 2023, most of the `ocean_only` examples from `MOM6-examples` can be run via [`MOM_interface`](https://github.com/ESCOMP/MOM_interface)
+(the interface between MOM6 and CESM).
+Rather than setting up a local clone of `MOM6-examples`, we will now do this all in a CESM sandbox.
 
-1. Clone my `MARBL_examples` branch of `MOM6-examples`:
+1. Clone the `cesm2_3_alpha12b+mom6_marbl` branch of CESM, which contains the branch of MOM6 with the MARBL driver:
 
-   ```
-   git clone -b MARBL_examples https://github.com/mnlevy1981/MOM6-examples.git
-   ```
+```
+git clone -b cesm2_3_alpha12b+mom6_marbl http://github.com/mnlevy1981/cesm.git cesm2_3_alpha12b+mom6_marbl
+```
 
-1. Check out all the submodules required (this will include the correct versions of MOM6 and FMS2)
+2. Use `manage_externals` to checkout FMS and MOM6:
 
-   ```
-   cd MOM6-examples
-   git submodule update --init --recursive
-   ```
+```
+cd cesm2_3_alpha12b+mom6_marbl
+./manage_externals/checkout_externals -v fms mom
+```
 
-1. Clone MARBL in a specific subdirectory of MOM6
+3. Update `MOM_interface`, MOM6, and MARBL to use local branches:
 
-   ```
-   cd src/MOM6/pkg/
-   git clone -b development https://github.com/marbl-ecosys/MARBL.git
-   cd ../../..
-   ```
-
-At this point, `MOM6-examples` is ready to be built.
+```
+cd components/mom/
+git checkout MARBL_support
+cd MOM6
+git checkout mnlevy1981/add_MARBL
+cd pkg/MARBL/
+git checkout development
+cd ../../../ # get back to components/mom
+```
 
 ## Building MOM6-examples
 
@@ -38,44 +42,34 @@ netcdf/4.7.3
 ```
 
 I think this will work with any of the `intel` and `mpt` combinations available on the machine.
-I will try building on Casper as well, and will update this document with a list of modules when that works as well.
+I don't think this works on Casper, where `mpt` does not seem to be available.
 
-1. Build FMS
+```
+cd standalone/build
+qcmd -- ./build_examples-cheyenne.sh
+cd ../../ # get back to components/mom
+```
 
-   ```
-   mkdir -p build/intel/shared/repro
-   cd build/intel/shared/repro
-   ../../../../src/mkmf/bin/list_paths ../../../../src/FMS2
-   ../../../../src/mkmf/bin/mkmf -t ../../../../src/mkmf/templates/cheyenne-intel.mk -p libfms.a -c "-Duse_libMPI -Duse_netCDF -DSPMD" path_names
-   qcmd -- make NETCDF=3 REPRO=1 libfms.a -j
-   cd ../../../..
-   ```
-
-1. Build MOM6
-
-   ```
-   mkdir -p build/intel/ocean_only/repro
-   cd build/intel/ocean_only/repro
-   ../../../../src/mkmf/bin/list_paths -l ./ ../../../../src/MOM6/{config_src/infra/FMS2,config_src/memory/dynamic_symmetric,config_src/drivers/solo_driver,pkg/MARBL/src,config_src/external,src/{*,*/*}}/
-   ../../../../src/mkmf/bin/mkmf -t ../../../../src/mkmf/templates/cheyenne-intel.mk -o '-I../../shared/repro' -p MOM6 -l '-L../../shared/repro -lfms' -c '-Duse_libMPI -Duse_netCDF -DSPMD' path_names
-   qcmd -- make NETCDF=3 REPRO=1 MOM6 -j
-   cd ../../../..
-   ```
+Note that `standalone/build` also contains `build_examples-darwin.sh`, which I've successfully used on macOS.
+In that case, I used [`homebrew`](https://brew.sh/) to install `gcc` (which should also provide `gfortran`), `netcdf`, `netcdf-fortran`, and `open-mpi`.
+It might provide a good template for building on generic Linux machines as well.
 
 ## Running an Example with MARBL Enabled
 
-For cheyenne, I've been using the `qinteractive` command, which uses the `share` queue to request a single core of a single node (which is all we need for the single column example). The casper equivalent would be `execcasper`. Once on the compute node:
+For cheyenne, I've been using the `qinteractive` command, which uses the `share` queue to request a single core of a single node (which is all we need for the single column example).
+Once on the compute node:
 
 ```
-cd ocean_only/single_column/KPP_MARBL
-mkdir -p RESTART
-mpiexec_mpt dplace -s 1 ../../../build/intel/ocean_only/repro/MOM6
+cd standalone/examples/single_column/KPP_MARBL/
+mpiexec_mpt dplace -s 1 ../../../build/intel/MOM6/MOM6
 ```
-
-This should run a 5-year test simulation! I'm using the [issue tracker](https://github.com/mnlevy1981/MOM6-examples/issues) to note what still needs to be done, and I suspect more will be added to the list as work continues.
+(For running on macOS, use `mpirun -n 1 ../../../build/intel/MOM6/MOM6`.)
+This should run a 5-year test simulation!
+I'm using the [issue tracker](https://github.com/mnlevy1981/MOM6-examples/issues) to note what still needs to be done, and I suspect more will be added to the list as work continues.
 
 ***
 
 #### Document Changelog
 
-1. Nov 22nd; update to point to the `single_column/KPP_MARBL` test (and to note that this testcase runs successfully)
+1. Nov 22nd, 2022: update to point to the `single_column/KPP_MARBL` test (and to note that this testcase runs successfully)
+1. Feb 2nd, 2023: update to use CESM-based sandbox instead of `MOM6-examples` sandbox
