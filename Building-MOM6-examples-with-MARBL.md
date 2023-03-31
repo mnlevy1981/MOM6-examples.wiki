@@ -41,12 +41,38 @@ mpt/2.22
 netcdf/4.7.3
 ```
 
-I think this will work with any of the `intel` and `mpt` combinations available on the machine.
-I don't think this works on Casper, where `mpt` does not seem to be available.
+And on casper with:
+
+```
+ncarenv/1.3
+intel/18.0.5
+ncarcompilers/0.5.0
+openmpi/3.1.4
+netcdf/4.7.3
+```
+
+I think this will work with any of the `intel` and `mpt` combinations available on cheyenne and of the `intel` / `openmpi` or `intel` / `impi` combinations available on casper.
 
 ```
 cd standalone/build
+```
+
+On cheyenne, I've been using
+
+```
 qcmd -- ./build_examples-cheyenne.sh
+```
+
+to build. For casper, I've done it interactively -- getting a single core with `execcasper` and then running
+
+```
+./build_examples-cheyenne.sh
+```
+
+On casper, you'll need to run `exit` to release the compute node.
+Then on either machine,
+
+```
 cd ../../ # get back to components/mom
 ```
 
@@ -57,13 +83,25 @@ It might provide a good template for building on generic Linux machines as well.
 ## Running an Example with MARBL Enabled
 
 For cheyenne, I've been using the `qinteractive` command, which uses the `share` queue to request a single core of a single node (which is all we need for the single column example).
+For casper, `execcasper` does the same thing.
 Once on the compute node:
 
 ```
 cd standalone/examples/single_column/KPP_MARBL/
+```
+
+Then to run, on `cheyenne` the command is
+
+```
 mpiexec_mpt dplace -s 1 ../../../build/intel/MOM6/MOM6
 ```
-(For running on macOS, use `mpirun -n 1 ../../../build/intel/MOM6/MOM6`.)
+
+and for Casper or Mac OS, use
+
+```
+mpirun -n 1 ../../../build/intel/MOM6/MOM6
+```
+
 This should run a 5-year test simulation!
 I'm using the [issue tracker](https://github.com/mnlevy1981/MOM6-examples/issues) to note what still needs to be done, and I suspect more will be added to the list as work continues.
 
@@ -73,3 +111,4 @@ I'm using the [issue tracker](https://github.com/mnlevy1981/MOM6-examples/issues
 
 1. Nov 22nd, 2022: update to point to the `single_column/KPP_MARBL` test (and to note that this testcase runs successfully)
 1. Feb 2nd, 2023: update to use CESM-based sandbox instead of `MOM6-examples` sandbox
+1. March 31st, 2023: update to include instructions for building on casper
