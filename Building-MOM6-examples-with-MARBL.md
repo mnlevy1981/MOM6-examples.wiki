@@ -87,7 +87,7 @@ For casper, `execcasper` does the same thing.
 Once on the compute node:
 
 ```
-cd standalone/examples/single_column/KPP_MARBL/
+cd standalone/examples/single_column_MARBL/BATS
 ```
 
 Then to run, on `cheyenne` the command is
@@ -112,3 +112,4 @@ I'm using the [issue tracker](https://github.com/mnlevy1981/MOM6-examples/issues
 1. Nov 22nd, 2022: update to point to the `single_column/KPP_MARBL` test (and to note that this testcase runs successfully)
 1. Feb 2nd, 2023: update to use CESM-based sandbox instead of `MOM6-examples` sandbox
 1. March 31st, 2023: update to include instructions for building on casper
+1. May 3rd, 2023: moved `single_column/KPP_MARBL` to `single_column_MARBL/BATS` (in preparation for adding additional columns)
