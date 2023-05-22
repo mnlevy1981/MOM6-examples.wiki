@@ -103,6 +103,14 @@ mpirun -n 1 ../../../build/intel/MOM6/MOM6
 ```
 
 This should run a 5-year test simulation!
+Alternatively, there are `submit_casper` and `submit_cheyenne` scripts in `standalone/examples/single_column_MARBL/` that you can launch from any of the subdirectories.
+For example
+
+```
+$ cd standalone/examples/single_column_MARBL/BATS/
+$ qsub ../submit_casper
+```
+
 I'm using the [issue tracker](https://github.com/mnlevy1981/MOM6-examples/issues) to note what still needs to be done, and I suspect more will be added to the list as work continues.
 
 ***
@@ -113,3 +121,4 @@ I'm using the [issue tracker](https://github.com/mnlevy1981/MOM6-examples/issues
 1. Feb 2nd, 2023: update to use CESM-based sandbox instead of `MOM6-examples` sandbox
 1. March 31st, 2023: update to include instructions for building on casper
 1. May 3rd, 2023: moved `single_column/KPP_MARBL` to `single_column_MARBL/BATS` (in preparation for adding additional columns)
+1. May 22nd, 2023: mentioned the `submit_casper` and `submit_cheyenne` scripts
