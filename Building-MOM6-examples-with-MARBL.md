@@ -14,7 +14,7 @@ git clone -b cesm2_3_beta16+mom6_marbl http://github.com/mnlevy1981/cesm.git ces
 
 ```
 cd cesm2_3_beta16+mom6_marbl
-./manage_externals/checkout_externals -v fms mom
+./manage_externals/checkout_externals -v share fms mom
 ```
 
 3. Update `MOM_interface`, MOM6, and MARBL to use local branches:
@@ -99,7 +99,7 @@ mpiexec_mpt dplace -s 1 ../../../build/intel/MOM6/MOM6
 and for Casper or Mac OS, use
 
 ```
-mpirun -n 1 ../../../build/intel/MOM6/MOM6
+../../../build/intel/MOM6/MOM6
 ```
 
 This should run a 5-year test simulation!
