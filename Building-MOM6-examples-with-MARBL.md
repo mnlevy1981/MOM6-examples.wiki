@@ -4,16 +4,16 @@ As of February 2023, most of the `ocean_only` examples from `MOM6-examples` can 
 (the interface between MOM6 and CESM).
 Rather than setting up a local clone of `MOM6-examples`, we will now do this all in a CESM sandbox.
 
-1. Clone the `cesm2_3_alpha12b+mom6_marbl` branch of CESM, which contains the branch of MOM6 with the MARBL driver:
+1. Clone the `cesm2_3_beta16+mom6_marbl` branch of CESM, which contains the branch of MOM6 with the MARBL driver:
 
 ```
-git clone -b cesm2_3_alpha12b+mom6_marbl http://github.com/mnlevy1981/cesm.git cesm2_3_alpha12b+mom6_marbl
+git clone -b cesm2_3_beta16+mom6_marbl http://github.com/mnlevy1981/cesm.git cesm2_3_beta16+mom6_marbl
 ```
 
 2. Use `manage_externals` to checkout FMS and MOM6:
 
 ```
-cd cesm2_3_alpha12b+mom6_marbl
+cd cesm2_3_beta16+mom6_marbl
 ./manage_externals/checkout_externals -v fms mom
 ```
 
