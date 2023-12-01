@@ -47,7 +47,7 @@ I recommend building this on a compute node, but the `execcasper` step is option
 ```
 cd standalone/build
 execcasper
-./build_examples-cheyenne.sh
+./build_examples-ncar.sh
 exit
 ```
 
