@@ -40,14 +40,24 @@ openmpi/4.1.6
 netcdf/4.9.2
 ```
 
-At this point, there are issues with `intel` and `intel-oneapi` that still need to be addressed.
+and on Derecho with
+
+```
+ncarenv/23.06
+intel-classic/2023.0.0 # or intel/2023.0.0
+cray-mpich/8.1.25
+netcdf/4.9.2
+```
+
+At this point, there are issues with `intel` and `intel-oneapi` on casper that still need to be addressed.
+I've successfully used `intel-classic` and `intel` on derecho, but not `intel-oneapi`.
 I recommend building this on a compute node, but the `execcasper` step is optional
-(just don't run `exit` if you built on a login node).
+(just don't run `exit` if you build the model on a login node).
 
 ```
 cd standalone/build
-execcasper
-./build_examples-ncar.sh
+execcasper # or qinteractive on derecho
+./build_examples-ncar.sh intel-casper # or intel-derecho
 exit
 ```
 
@@ -63,27 +73,27 @@ It might provide a good template for building on generic Linux machines as well.
 
 ## Running an Example with MARBL Enabled
 
-Use `execcasper` to get back on the compute node and then `cd` to test directory:
+Use `execcasper` (on Derecho, use `qinteractive -q develop`, which will put you on a shared node on Derecho) to get back on the compute node and then `cd` to test directory:
 
 ```
-execcasper
+execcasper # or qinteractive -q develop
 cd standalone/examples/single_column_MARBL/BATS
 ```
 
 Then to run, the command is
 
 ```
-../../../build/intel/MOM6/MOM6
+../../../build/intel-casper/MOM6/MOM6 # or intel-derecho
 ```
 
 This should run a 5-year test simulation!
-Alternatively, there is a `submit_casper` script in `standalone/examples/single_column_MARBL/` that you can launch from any of the subdirectories.
+Alternatively, there are `submit_casper` and `submit_derecho` scripts in `standalone/examples/single_column_MARBL/` that you can launch from any of the subdirectories.
 
 For example
 
 ```
 $ cd standalone/examples/single_column_MARBL/BATS/
-$ qsub ../submit_casper
+$ qsub ../submit_derecho
 ```
 
 I'm using the [issue tracker](https://github.com/mnlevy1981/MOM6-examples/issues) to note what still needs to be done, and I suspect more will be added to the list as work continues.
@@ -98,3 +108,4 @@ I'm using the [issue tracker](https://github.com/mnlevy1981/MOM6-examples/issues
 1. May 3rd, 2023: moved `single_column/KPP_MARBL` to `single_column_MARBL/BATS` (in preparation for adding additional columns)
 1. May 22nd, 2023: mentioned the `submit_casper` and `submit_cheyenne` scripts
 1. Dec 1st, 2023: Drop references to cheyenne, clean up instructions to account for `share` dependency of `FMS`
+1. December 15th, 2023: I learned about the `develop` queue on derecho, which makes running on that machine feasible
